@@ -1,0 +1,271 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Authentication methods and session management for E-BLOC platform" name="description" />
+<meta content="documentation, ebloc, authentication, session, cookie" name="keywords" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Authentication &mdash; ebloky v0.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=683873e3"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="API Methods" href="methods.html" />
+    <link rel="prev" title="Getting Started with Ebloky" href="usage.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ebloky
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">Getting Started with Ebloky</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">E-BLOC Platform API</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Authentication</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#introduction">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#basic-authentication">Basic Authentication</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#authentication-flow">Authentication Flow</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#session-cookies">Session Cookies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#obtaining-sessions">Obtaining Sessions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#from-browser-developer-tools">From Browser Developer Tools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#from-basic-authentication-request">From Basic Authentication Request</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="methods.html">API Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reports.html">Reports</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ebloky Implementation Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="implementation.html">Ebloky Implementation Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ebloky</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Authentication</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/ebloc/authentication.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="authentication">
+<h1>Authentication<a class="headerlink" href="#authentication" title="Link to this heading"></a></h1>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#introduction" id="id4">Introduction</a></p></li>
+<li><p><a class="reference internal" href="#basic-authentication" id="id5">Basic Authentication</a></p>
+<ul>
+<li><p><a class="reference internal" href="#authentication-flow" id="id6">Authentication Flow</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#session-cookies" id="id7">Session Cookies</a></p></li>
+<li><p><a class="reference internal" href="#obtaining-sessions" id="id8">Obtaining Sessions</a></p>
+<ul>
+<li><p><a class="reference internal" href="#from-browser-developer-tools" id="id9">From Browser Developer Tools</a></p></li>
+<li><p><a class="reference internal" href="#from-basic-authentication-request" id="id10">From Basic Authentication Request</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="introduction">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Introduction</a><a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
+<p>This chapter describes how to authenticate to E-BLOC using basic authentication
+or cookie-based sessions. All requests to E-BLOC services use the cookie retrieved
+after the initial authentication.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Sessions typically expire after 24 hours. It is recommended to reuse valid
+cookies until expiration rather than performing repeated authentications.</p>
+</div>
+</section>
+<section id="basic-authentication">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Basic Authentication</a><a class="headerlink" href="#basic-authentication" title="Link to this heading"></a></h2>
+<p>The E-BLOC GUI uses an HTML form with the following fields:</p>
+<p><strong>Authentication Form</strong></p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">Authentication form structure</span><a class="headerlink" href="#id1" title="Link to this code"></a></div>
+<div class="highlight-html notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="p">&lt;</span><span class="nt">form</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;index.php?profil=0&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;post&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;f&quot;</span><span class="p">&gt;</span>
+<span class="linenos">2</span>  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;pUser&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;pUser&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;text&quot;</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">&quot;Username/Email&quot;</span><span class="p">&gt;</span>
+<span class="linenos">3</span>  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;pPass&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;pPass&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;password&quot;</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">&quot;Password&quot;</span><span class="p">&gt;</span>
+<span class="linenos">4</span>  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;pConectare&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;Conectare&quot;</span><span class="p">&gt;</span>
+<span class="linenos">5</span><span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+</div>
+<section id="authentication-flow">
+<h3><a class="toc-backref" href="#id6" role="doc-backlink">Authentication Flow</a><a class="headerlink" href="#authentication-flow" title="Link to this heading"></a></h3>
+<p>The authentication process follows these steps:</p>
+<ol class="arabic simple">
+<li><p>Fill in the <code class="docutils literal notranslate"><span class="pre">pUser</span></code> field with username or email</p></li>
+<li><p>Fill in the <code class="docutils literal notranslate"><span class="pre">pPass</span></code> field with the password</p></li>
+<li><p>Click the <code class="docutils literal notranslate"><span class="pre">pConectare</span></code> (Connect) button</p></li>
+<li><p>The browser sends a POST request to E-BLOC</p></li>
+<li><p>On success, the response contains the <code class="docutils literal notranslate"><span class="pre">PHPSESSID</span></code> value</p></li>
+<li><p>Use the <code class="docutils literal notranslate"><span class="pre">PHPSESSID</span></code> cookie for all subsequent requests</p></li>
+</ol>
+</section>
+</section>
+<section id="session-cookies">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Session Cookies</a><a class="headerlink" href="#session-cookies" title="Link to this heading"></a></h2>
+<p>E-BLOC stores the following cookies during an authenticated session:</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Cookie Key</p></td>
+<td><p>Value</p></td>
+</tr>
+<tr class="row-even"><td><p>PHPSESSID</p></td>
+<td><p>SESSION TOKEN</p></td>
+</tr>
+<tr class="row-odd"><td><p>avizier-luna-cur</p></td>
+<td><p>[YYYY]-[MM]</p></td>
+</tr>
+<tr class="row-even"><td><p>facturi-luna-cur</p></td>
+<td><p>[YYYY]-[MM]</p></td>
+</tr>
+<tr class="row-odd"><td><p>index-luna-cur</p></td>
+<td><p>[YYYY]-[MM]</p></td>
+</tr>
+<tr class="row-even"><td><p>asoc-cur</p></td>
+<td><p>[AS-ID]</p></td>
+</tr>
+<tr class="row-odd"><td><p>home-ap-cur</p></td>
+<td><p>[AS-ID]_[AP-IP]</p></td>
+</tr>
+<tr class="row-even"><td><p>home-stat-cur</p></td>
+<td><p>[MM]</p></td>
+</tr>
+<tr class="row-odd"><td><p>username</p></td>
+<td><p><a class="reference external" href="mailto:X&#37;&#52;&#48;Y&#46;Z">X<span>&#64;</span>Y<span>&#46;</span>Z</a></p></td>
+</tr>
+</tbody>
+</table>
+<p>A full session cookie will looks like this:</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">cookie</span><a class="headerlink" href="#id2" title="Link to this code"></a></div>
+<div class="highlight-html notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span>username=[pUser]; facturi-luna-cur=-; index-luna-cur=-; asoc-cur=[AS-ID];
+<span class="linenos">2</span>home-ap-cur=[AS-ID]_[AP-IP]; home-stat-cur=[MM]; avizier-luna-cur=[YYYY]-[MM]
+</pre></div>
+</div>
+</div>
+</section>
+<section id="obtaining-sessions">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Obtaining Sessions</a><a class="headerlink" href="#obtaining-sessions" title="Link to this heading"></a></h2>
+<section id="from-browser-developer-tools">
+<h3><a class="toc-backref" href="#id9" role="doc-backlink">From Browser Developer Tools</a><a class="headerlink" href="#from-browser-developer-tools" title="Link to this heading"></a></h3>
+<p>To extract session cookies from an active browser session:</p>
+<ol class="arabic simple">
+<li><p>Log in to E-BLOC using your preferred browser</p></li>
+<li><p>Open Developer Tools (usually F12 or right-click → Inspect)</p></li>
+<li><p>Navigate to the <strong>Application</strong> tab</p></li>
+<li><p>In the left sidebar, find <strong>Cookies</strong> under the Storage section</p></li>
+<li><p>Click the E-BLOC URL to view its cookies</p></li>
+<li><p>Find the <code class="docutils literal notranslate"><span class="pre">PHPSESSID</span></code> value</p></li>
+<li><p>Copy all relevant cookies for use in your application</p></li>
+</ol>
+</section>
+<section id="from-basic-authentication-request">
+<h3><a class="toc-backref" href="#id10" role="doc-backlink">From Basic Authentication Request</a><a class="headerlink" href="#from-basic-authentication-request" title="Link to this heading"></a></h3>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">Obtaining session via basic auth request</span><a class="headerlink" href="#id3" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
+<span class="linenos"> 4</span>    <span class="s1">&#39;https://www.e-bloc.ro/index.php?profil=0&#39;</span><span class="p">,</span>
+<span class="linenos"> 5</span>    <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;pUser&#39;</span><span class="p">:</span> <span class="s1">&#39;your_email@example.com&#39;</span><span class="p">,</span> <span class="s1">&#39;pPass&#39;</span><span class="p">:</span> <span class="s1">&#39;your_password&#39;</span><span class="p">},</span>
+<span class="linenos"> 6</span>    <span class="n">allow_redirects</span><span class="o">=</span><span class="kc">False</span>
+<span class="linenos"> 7</span><span class="p">)</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="c1"># Extract PHPSESSID from response cookies</span>
+<span class="linenos">10</span><span class="n">session_id</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">cookies</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;PHPSESSID&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="usage.html" class="btn btn-neutral float-left" title="Getting Started with Ebloky" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="methods.html" class="btn btn-neutral float-right" title="API Methods" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .
+      <span class="lastupdated">Last updated on Feb 17, 2026, 16:52:44.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,518 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Internal implementation details and API reference for Ebloky module" name="description" />
+<meta content="documentation, ebloky, api reference, implementation" name="keywords" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ebloky Implementation Reference &mdash; ebloky v0.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=683873e3"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="Generic Methods" href="app-info/generic.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ebloky
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">Getting Started with Ebloky</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">E-BLOC Platform API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="authentication.html">Authentication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="methods.html">API Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reports.html">Reports</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ebloky Implementation Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Ebloky Implementation Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#introduction">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#helper-functions">Helper Functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ebloky._logger_trace"><code class="docutils literal notranslate"><span class="pre">_logger_trace()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ebloky.trace"><code class="docutils literal notranslate"><span class="pre">trace()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#logger">Logger</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ebloky.Logger"><code class="docutils literal notranslate"><span class="pre">Logger</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#requestmanager">RequestManager</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ebloky.RequestManager"><code class="docutils literal notranslate"><span class="pre">RequestManager</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#ebloky.RequestManager.executeRequest"><code class="docutils literal notranslate"><span class="pre">RequestManager.executeRequest()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ebloky.RequestManager.forgeCookie"><code class="docutils literal notranslate"><span class="pre">RequestManager.forgeCookie()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ebloky.RequestManager.forgeRequest"><code class="docutils literal notranslate"><span class="pre">RequestManager.forgeRequest()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ebloky.RequestManager.getRemainingRequest"><code class="docutils literal notranslate"><span class="pre">RequestManager.getRemainingRequest()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ebloky.RequestManager.loadCookie"><code class="docutils literal notranslate"><span class="pre">RequestManager.loadCookie()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ebloky-client">Ebloky Client</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ebloky.Ebloky"><code class="docutils literal notranslate"><span class="pre">Ebloky</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#ebloky.Ebloky.canSendIndex"><code class="docutils literal notranslate"><span class="pre">Ebloky.canSendIndex()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ebloky.Ebloky.documentsAvailableFor"><code class="docutils literal notranslate"><span class="pre">Ebloky.documentsAvailableFor()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ebloky.Ebloky.getAvaiableAp"><code class="docutils literal notranslate"><span class="pre">Ebloky.getAvaiableAp()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ebloky.Ebloky.getDiscutions"><code class="docutils literal notranslate"><span class="pre">Ebloky.getDiscutions()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ebloky.Ebloky.getDocsInRange"><code class="docutils literal notranslate"><span class="pre">Ebloky.getDocsInRange()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ebloky.Ebloky.getLiabilities"><code class="docutils literal notranslate"><span class="pre">Ebloky.getLiabilities()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ebloky.Ebloky.getPaymentRecipe"><code class="docutils literal notranslate"><span class="pre">Ebloky.getPaymentRecipe()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ebloky.Ebloky.getRemainingRequests"><code class="docutils literal notranslate"><span class="pre">Ebloky.getRemainingRequests()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ebloky.Ebloky.loadsession"><code class="docutils literal notranslate"><span class="pre">Ebloky.loadsession()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ebloky.Ebloky.loadssession"><code class="docutils literal notranslate"><span class="pre">Ebloky.loadssession()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ebloky.Ebloky.printApNames"><code class="docutils literal notranslate"><span class="pre">Ebloky.printApNames()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ebloky.Ebloky.setApID"><code class="docutils literal notranslate"><span class="pre">Ebloky.setApID()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ebloky.Ebloky.setAsID"><code class="docutils literal notranslate"><span class="pre">Ebloky.setAsID()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ebloky</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Ebloky Implementation Reference</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/ebloc/implementation.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ebloky-implementation-reference">
+<h1>Ebloky Implementation Reference<a class="headerlink" href="#ebloky-implementation-reference" title="Link to this heading"></a></h1>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#introduction" id="id1">Introduction</a></p></li>
+<li><p><a class="reference internal" href="#helper-functions" id="id2">Helper Functions</a></p></li>
+<li><p><a class="reference internal" href="#logger" id="id3">Logger</a></p></li>
+<li><p><a class="reference internal" href="#requestmanager" id="id4">RequestManager</a></p></li>
+<li><p><a class="reference internal" href="#ebloky-client" id="id5">Ebloky Client</a></p></li>
+</ul>
+</nav>
+<section id="introduction">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Introduction</a><a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
+<p>This section documents the internal implementation of the Ebloky module.
+The API reference is auto-generated from in-source docstrings found in <code class="docutils literal notranslate"><span class="pre">src/ebloky.py</span></code>.</p>
+</section>
+<section id="helper-functions">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Helper Functions</a><a class="headerlink" href="#helper-functions" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="ebloky._logger_trace">
+<span class="sig-prename descclassname"><span class="pre">ebloky.</span></span><span class="sig-name descname"><span class="pre">_logger_trace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kws</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#ebloky._logger_trace" title="Link to this definition"></a></dt>
+<dd><p>Log a message at TRACE level.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self (logging.Logger): Logger instance.
+message (str): Message to log.
+args: Format arguments (tuple).
+kws: Additional keyword arguments (dict).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ebloky.trace">
+<span class="sig-prename descclassname"><span class="pre">ebloky.</span></span><span class="sig-name descname"><span class="pre">trace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kws</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#ebloky.trace" title="Link to this definition"></a></dt>
+<dd><p>Log a message at TRACE level (module-level convenience function).</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>msg (str): Message to log.
+args: Format arguments (tuple).
+kws: Additional keyword arguments (dict).</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="logger">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Logger</a><a class="headerlink" href="#logger" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="ebloky.Logger">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebloky.</span></span><span class="sig-name descname"><span class="pre">Logger</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ebloky.Logger" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Logger</span></code></p>
+<p>Custom logger with support for TRACE level and dual output streams.</p>
+<p>Logs to both a file (ebloky.log) and console with configurable verbosity.</p>
+</dd></dl>
+
+</section>
+<section id="requestmanager">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">RequestManager</a><a class="headerlink" href="#requestmanager" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="ebloky.RequestManager">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebloky.</span></span><span class="sig-name descname"><span class="pre">RequestManager</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cap</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">999</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ebloky.RequestManager" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Manage construction and execution of HTTP requests to e-bloc AJAX endpoints.</p>
+<p>The RequestManager centralizes headers, cookie construction and a
+small service matrix mapping friendly service keys to URL, payload
+defaults and output types.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebloky.RequestManager.executeRequest">
+<span class="sig-name descname"><span class="pre">executeRequest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">req</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span></span></span><a class="headerlink" href="#ebloky.RequestManager.executeRequest" title="Link to this definition"></a></dt>
+<dd><p>Execute a forged request descriptor and return status and parsed data.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>req (dict): Request descriptor produced by <cite>forgeRequest</cite>.</p>
+</dd>
+<dt>Returns:</dt><dd><dl class="simple">
+<dt>tuple: <cite>(status_code, data)</cite> where <cite>data</cite> is the parsed JSON or</dt><dd><p>raw text/bytes depending on the declared <cite>output</cite>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebloky.RequestManager.forgeCookie">
+<span class="sig-name descname"><span class="pre">forgeCookie</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#ebloky.RequestManager.forgeCookie" title="Link to this definition"></a></dt>
+<dd><p>Build the cookie header string from the internal cookie template.</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>str: Semicolon-delimited cookie string (e.g. “PHPSESSID=…;username=…”).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebloky.RequestManager.forgeRequest">
+<span class="sig-name descname"><span class="pre">forgeRequest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">service</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sessiondata</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">custom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">{}</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="headerlink" href="#ebloky.RequestManager.forgeRequest" title="Link to this definition"></a></dt>
+<dd><p>Return a request descriptor for a given service key.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>service (str): One of the known service keys (e.g. “AjaxGetHomeAp”).
+sessiondata (dict): Session dictionary used to populate cookies and headers.
+custom (dict): Service-specific overrides (payload params, months, ids).</p>
+</dd>
+<dt>Returns:</dt><dd><dl class="simple">
+<dt>dict: A request descriptor containing keys like <cite>method</cite>, <cite>url</cite>, <cite>header</cite>,</dt><dd><p><cite>payload</cite>, <cite>params</cite> and <cite>output</cite>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebloky.RequestManager.getRemainingRequest">
+<span class="sig-name descname"><span class="pre">getRemainingRequest</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#ebloky.RequestManager.getRemainingRequest" title="Link to this definition"></a></dt>
+<dd><p>Return the number of remaining requests allowed for this manager.</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><dl class="simple">
+<dt>int: Remaining request allowance (decrements on each successful</dt><dd><p>call to <cite>executeRequest</cite>).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebloky.RequestManager.loadCookie">
+<span class="sig-name descname"><span class="pre">loadCookie</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cookie</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#ebloky.RequestManager.loadCookie" title="Link to this definition"></a></dt>
+<dd><p>Merge provided session values into the cookie template and return a Cookie header string.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>cookie (dict): Session values (may include <cite>PHPSESSID</cite>, <cite>ASID</cite>, <cite>APID</cite>, <cite>username</cite>).</p>
+</dd>
+<dt>Returns:</dt><dd><p>str: A semicolon-separated cookie header value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="ebloky-client">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Ebloky Client</a><a class="headerlink" href="#ebloky-client" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="ebloky.Ebloky">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebloky.</span></span><span class="sig-name descname"><span class="pre">Ebloky</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">requestcap</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">999</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ebloky.Ebloky" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Public wrapper exposing e-bloc convenience methods.</p>
+<p><cite>Ebloky</cite> provides higher-level methods that use <cite>RequestManager</cite> to
+interact with e-bloc’s AJAX endpoints. Methods return parsed data and
+are intentionally small to make testing and mocking straightforward.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebloky.Ebloky.canSendIndex">
+<span class="sig-name descname"><span class="pre">canSendIndex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">qdate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">date</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#ebloky.Ebloky.canSendIndex" title="Link to this definition"></a></dt>
+<dd><p>Return True if index submissions are allowed for <cite>qdate</cite>.</p>
+<p>If <cite>qdate</cite> is None the current date is used.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>qdate (date|None): Optional date to test.</p>
+</dd>
+<dt>Returns:</dt><dd><p>bool: True if within the submission window.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebloky.Ebloky.documentsAvailableFor">
+<span class="sig-name descname"><span class="pre">documentsAvailableFor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">year</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">month</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#ebloky.Ebloky.documentsAvailableFor" title="Link to this definition"></a></dt>
+<dd><p>Return True if documents exist for the given year/month.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>year (int): Year.
+month (int): Month.</p>
+</dd>
+<dt>Returns:</dt><dd><p>bool: True if documents are available.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebloky.Ebloky.getAvaiableAp">
+<span class="sig-name descname"><span class="pre">getAvaiableAp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">asid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="headerlink" href="#ebloky.Ebloky.getAvaiableAp" title="Link to this definition"></a></dt>
+<dd><p>Return a mapping of available apartment IDs to their display titles.</p>
+<p>If <cite>asid</cite> is provided the internal session <cite>ASID</cite> is updated so
+subsequent calls use the supplied association id.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>asid (int|None): Optional association id to scope the query.</p>
+</dd>
+<dt>Returns:</dt><dd><p>dict: Mapping of <cite>id_ap</cite> -&gt; <cite>titlu</cite> for available apartments.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebloky.Ebloky.getDiscutions">
+<span class="sig-name descname"><span class="pre">getDiscutions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cap</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">999</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="headerlink" href="#ebloky.Ebloky.getDiscutions" title="Link to this definition"></a></dt>
+<dd><p>Fetch subjects and their replies.</p>
+<p>This method aggregates <cite>__getSubjects</cite> and <cite>__getChatReplays</cite> and returns
+a mapping where each subject includes a <cite>replays</cite> key with replies.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>cap (int): Maximum subjects/replies to fetch.</p>
+</dd>
+<dt>Returns:</dt><dd><p>dict: Aggregated subjects with replies.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebloky.Ebloky.getDocsInRange">
+<span class="sig-name descname"><span class="pre">getDocsInRange</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pattern</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Pattern</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">date</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">date</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">bool</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#ebloky.Ebloky.getDocsInRange" title="Link to this definition"></a></dt>
+<dd><p>Download documents matching a filename regex pattern within a date range.</p>
+<p>This method retrieves all documents between the specified start and end dates
+(inclusive), filters them based on the provided compiled regex pattern, and
+downloads matching documents to the specified output directory.</p>
+<p>The function uses the document title field (‘titlu’) for pattern matching and
+automatically constructs the filename using the document ID and extension.</p>
+<dl>
+<dt>Args:</dt><dd><dl class="simple">
+<dt>pattern (Pattern): Compiled regex pattern object (use <cite>re.compile()</cite>) to match</dt><dd><p>document titles. For example: <cite>re.compile(r’.*invoice.*’)</cite> or
+<cite>re.compile(r’Lista de plată.*’)</cite>.</p>
+</dd>
+</dl>
+<p>start (date): Start date (inclusive). Must be a <cite>datetime.date</cite> object.
+end (date): End date (inclusive). Must be a <cite>datetime.date</cite> object.
+out_dir (Path): Directory where downloaded documents will be saved.</p>
+<blockquote>
+<div><p>Created automatically if it doesn’t exist.</p>
+</div></blockquote>
+</dd>
+<dt>Returns:</dt><dd><p>bool    : True at least one document was downloaded
+int     : Number of downloaded documents</p>
+</dd>
+<dt>Raises:</dt><dd><p>OSError: If the output directory cannot be created.</p>
+</dd>
+<dt>Example:</dt><dd><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">eb</span> <span class="o">=</span> <span class="n">Ebloky</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">eb</span><span class="o">.</span><span class="n">loadsession</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;./session.json&quot;</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pattern</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;.*invoice.*&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">success</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">eb</span><span class="o">.</span><span class="n">getDocsInRange</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">pattern</span><span class="o">=</span><span class="n">pattern</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">start</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+<span class="gp">... </span>    <span class="n">end</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">31</span><span class="p">),</span>
+<span class="gp">... </span>    <span class="n">out_dir</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;./documents&quot;</span><span class="p">)</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">if</span> <span class="n">success</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Documents downloaded successfully&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebloky.Ebloky.getLiabilities">
+<span class="sig-name descname"><span class="pre">getLiabilities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">year</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">month</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span></span></span><a class="headerlink" href="#ebloky.Ebloky.getLiabilities" title="Link to this definition"></a></dt>
+<dd><p>Return liabilities (debts) for a specific month.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>year (int): Year.
+month (int): Month.</p>
+</dd>
+<dt>Returns:</dt><dd><p>list: Matching liabilities for the given month.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebloky.Ebloky.getPaymentRecipe">
+<span class="sig-name descname"><span class="pre">getPaymentRecipe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">year</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">month</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span></span></span><a class="headerlink" href="#ebloky.Ebloky.getPaymentRecipe" title="Link to this definition"></a></dt>
+<dd><p>Return payment recipes for the specified month.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>year (int): Year.
+month (int): Month.</p>
+</dd>
+<dt>Returns:</dt><dd><p>list: Matching payment recipes.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebloky.Ebloky.getRemainingRequests">
+<span class="sig-name descname"><span class="pre">getRemainingRequests</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#ebloky.Ebloky.getRemainingRequests" title="Link to this definition"></a></dt>
+<dd><p>Return remaining request allowance from the internal manager.</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><dl class="simple">
+<dt>int: Number of requests that can still be made before the</dt><dd><p>manager blocks further requests.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebloky.Ebloky.loadsession">
+<span class="sig-name descname"><span class="pre">loadsession</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bool</span></span></span><a class="headerlink" href="#ebloky.Ebloky.loadsession" title="Link to this definition"></a></dt>
+<dd><p>Load a session from a JSON file.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>path (Path): Path to a JSON file containing a session dict.</p>
+</dd>
+<dt>Returns:</dt><dd><p>bool: True on success, or None if the file does not exist.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebloky.Ebloky.loadssession">
+<span class="sig-name descname"><span class="pre">loadssession</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cookie</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bool</span></span></span><a class="headerlink" href="#ebloky.Ebloky.loadssession" title="Link to this definition"></a></dt>
+<dd><p>Load an active session from a dictionary.</p>
+<p>The session dict should include keys such as <cite>PHPSESSID</cite>, <cite>ASID</cite>, <cite>APID</cite>
+and optionally <cite>username</cite>. This method updates the internal
+<cite>RequestManager</cite> cookie template and stores the session for subsequent
+requests.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>cookie (dict): Session values.</p>
+</dd>
+<dt>Returns:</dt><dd><p>bool: True on success.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebloky.Ebloky.printApNames">
+<span class="sig-name descname"><span class="pre">printApNames</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">asid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#ebloky.Ebloky.printApNames" title="Link to this definition"></a></dt>
+<dd><p>Print the human-readable names of available apartments to stdout.</p>
+<p>If <cite>asid</cite> is provided the internal session <cite>ASID</cite> is updated before
+fetching apartment names.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>asid (int|None): Optional association id to scope the query.</p>
+</dd>
+<dt>Returns:</dt><dd><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebloky.Ebloky.setApID">
+<span class="sig-name descname"><span class="pre">setApID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">apid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#ebloky.Ebloky.setApID" title="Link to this definition"></a></dt>
+<dd><p>Set the session <cite>APID</cite> value and update the internal cookie template.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>apid (int): Apartment id to set in the session.</p>
+</dd>
+<dt>Returns:</dt><dd><p>bool: Always returns True after setting the value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebloky.Ebloky.setAsID">
+<span class="sig-name descname"><span class="pre">setAsID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">asid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#ebloky.Ebloky.setAsID" title="Link to this definition"></a></dt>
+<dd><p>Set the session <cite>ASID</cite> value and update the internal cookie template.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>asid (int): Association id to set in the session.</p>
+</dd>
+<dt>Returns:</dt><dd><p>bool: Always returns True after setting the value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="app-info/generic.html" class="btn btn-neutral float-left" title="Generic Methods" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .
+      <span class="lastupdated">Last updated on Feb 17, 2026, 16:52:44.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
