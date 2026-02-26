@@ -8,7 +8,7 @@
 <meta content="documentation, ebloky, usage, getting started, examples" name="keywords" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Getting Started with Ebloky &mdash; ebloky v0.2.0 documentation</title>
+  <title>Getting Started with Ebloky &mdash; ebloky v0.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,15 +16,15 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=683873e3"></script>
+      <script src="../_static/documentation_options.js?v=19ed39ba"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/design-tabs.js?v=f930bc37"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Authentication" href="authentication.html" />
-    <link rel="prev" title="EBLOKY Documentation (v0.2.0)" href="../index.html" /> 
+    <link rel="next" title="Disclaimer and Fair Use" href="../disclaimer.html" />
+    <link rel="prev" title="EBLOKY Documentation (v0.3.0)" href="../index.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -61,6 +61,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#request-cap-and-tracking">Request cap and tracking</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../disclaimer.html">Disclaimer and Fair Use</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">E-BLOC Platform API</span></p>
 <ul>
@@ -187,7 +188,7 @@ apartment titles to stdout.</p></li>
 <section id="discussions-api">
 <h2><a class="toc-backref" href="#id5" role="doc-backlink">Discussions API</a><a class="headerlink" href="#discussions-api" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">getDiscutions(cap)</span></code> — Aggregates discussion subjects and their replies.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">getDiscutions(cap)</span></code> - Aggregates discussion subjects and their replies.</p></li>
 </ul>
 <p>Note: lower-level subject/reply helpers are implemented as internal methods
 and are not part of the supported public API surface; prefer <code class="docutils literal notranslate"><span class="pre">getDiscutions</span></code>.</p>
@@ -195,9 +196,10 @@ and are not part of the supported public API surface; prefer <code class="docuti
 <section id="documents-api">
 <h2><a class="toc-backref" href="#id6" role="doc-backlink">Documents API</a><a class="headerlink" href="#documents-api" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">documentsAvailableFor(year,</span> <span class="pre">month)</span></code> — Boolean check for availability.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">documentsAvailableFor(year,</span> <span class="pre">month,</span> <span class="pre">pattern=None)</span></code> - Boolean check for availability.  If <em>pattern</em> is supplied (a compiled regex) the month is only considered available if at least one document title matches it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">getDocumentIdsInRange(start,</span> <span class="pre">end,</span> <span class="pre">pattern=None)</span></code> - Return document IDs in a date range; optionally filter titles with a regex.</p></li>
 <li><dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">getDocsInRange(pattern,</span> <span class="pre">start,</span> <span class="pre">end,</span> <span class="pre">out_dir)</span></code> — Download documents matching a</dt><dd><p>compiled regex pattern within a date range. This is the recommended public
+<dt><code class="docutils literal notranslate"><span class="pre">getDocsInRange(pattern,</span> <span class="pre">start,</span> <span class="pre">end,</span> <span class="pre">out_dir)</span></code> - Download documents matching a</dt><dd><p>compiled regex pattern within a date range. This is the recommended public
 helper for batch downloads; low-level single-file download helpers are
 intentionally private.</p>
 </dd>
@@ -208,26 +210,34 @@ intentionally private.</p>
 <section id="meters-indexes">
 <h2><a class="toc-backref" href="#id7" role="doc-backlink">Meters &amp; Indexes</a><a class="headerlink" href="#meters-indexes" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">getIndexTimeframe()</span></code> — Returns allowed submission windows.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">getIndexForDate(year,</span> <span class="pre">month)</span></code> — Fetches indices for a month.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">canSendIndex(qdate=None)</span></code> — Returns True if index submissions allowed for <code class="docutils literal notranslate"><span class="pre">qdate</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">getIndexTimeframe()</span></code> - Returns allowed submission windows.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">getIndexForDate(year,</span> <span class="pre">month)</span></code> - Fetches indices for a month.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">canSendIndex(qdate=None)</span></code> - Returns True if index submissions allowed for <code class="docutils literal notranslate"><span class="pre">qdate</span></code>.</p></li>
 </ul>
 </section>
 <section id="payments-liabilities">
 <h2><a class="toc-backref" href="#id8" role="doc-backlink">Payments &amp; Liabilities</a><a class="headerlink" href="#payments-liabilities" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">getAllPaymentsRecipes()</span></code> — Raw list/dict of payment receipts.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">getPaymentRecipe(year,</span> <span class="pre">month)</span></code> — Receipts filtered by month.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">getAllLiabilities()</span></code> — Raw liabilities endpoint response.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">getLiabilities(year,</span> <span class="pre">month)</span></code> — Liabilities for the specified month.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">getAllPaymentsRecipes()</span></code> - Raw list/dict of payment receipts.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">getPaymentRecipe(year,</span> <span class="pre">month)</span></code> - Receipts filtered by month.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">getAllLiabilities()</span></code> - Raw liabilities endpoint response.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">getLiabilities(year,</span> <span class="pre">month)</span></code> - Liabilities for the specified month.</p></li>
 </ul>
 </section>
 <section id="examples-recipes">
 <h2><a class="toc-backref" href="#id9" role="doc-backlink">Examples &amp; Recipes</a><a class="headerlink" href="#examples-recipes" title="Link to this heading"></a></h2>
 <p><strong>Download all documents for a month (recommended approach):</strong></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can also call <code class="docutils literal notranslate"><span class="pre">getDocumentIdsInRange</span></code> to retrieve document identifiers
+without performing any network downloads.  This is handy when you merely
+need to inspect available files or build another workflow on top of the IDs.</p>
+</div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">documentsAvailableFor</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">10</span><span class="p">):</span>
+<span class="c1"># you can also pass a compiled regex to `documentsAvailableFor` to quickly</span>
+<span class="c1"># check for particular titles before attempting a download</span>
+<span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">documentsAvailableFor</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">pattern</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;.*&quot;</span><span class="p">)):</span>
     <span class="c1"># Prefer using `getDocsInRange` with a loose pattern to download files</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
@@ -350,21 +360,18 @@ how many requests the internal <cite>RequestManager</cite> will perform. Use
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../index.html" class="btn btn-neutral float-left" title="EBLOKY Documentation (v0.2.0)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="authentication.html" class="btn btn-neutral float-right" title="Authentication" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../index.html" class="btn btn-neutral float-left" title="EBLOKY Documentation (v0.3.0)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../disclaimer.html" class="btn btn-neutral float-right" title="Disclaimer and Fair Use" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright .
-      <span class="lastupdated">Last updated on Feb 17, 2026, 16:52:44.
+    <p>&#169; Copyright © 2026 noobun.
+      <span class="lastupdated">Last updated on Feb 26, 2026, 18:52:40.
       </span></p>
   </div>
 
-  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
-    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
-    provided by <a href="https://readthedocs.org">Read the Docs</a>.
    
 
 </footer>

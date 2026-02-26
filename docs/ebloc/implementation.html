@@ -8,7 +8,7 @@
 <meta content="documentation, ebloky, api reference, implementation" name="keywords" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ebloky Implementation Reference &mdash; ebloky v0.2.0 documentation</title>
+  <title>Ebloky Implementation Reference &mdash; ebloky v0.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=683873e3"></script>
+      <script src="../_static/documentation_options.js?v=19ed39ba"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/design-tabs.js?v=f930bc37"></script>
@@ -48,6 +48,7 @@
               <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="usage.html">Getting Started with Ebloky</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../disclaimer.html">Disclaimer and Fair Use</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">E-BLOC Platform API</span></p>
 <ul>
@@ -86,6 +87,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#ebloky.Ebloky.getAvaiableAp"><code class="docutils literal notranslate"><span class="pre">Ebloky.getAvaiableAp()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#ebloky.Ebloky.getDiscutions"><code class="docutils literal notranslate"><span class="pre">Ebloky.getDiscutions()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#ebloky.Ebloky.getDocsInRange"><code class="docutils literal notranslate"><span class="pre">Ebloky.getDocsInRange()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ebloky.Ebloky.getDocumentIdsInRange"><code class="docutils literal notranslate"><span class="pre">Ebloky.getDocumentIdsInRange()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#ebloky.Ebloky.getLiabilities"><code class="docutils literal notranslate"><span class="pre">Ebloky.getLiabilities()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#ebloky.Ebloky.getPaymentRecipe"><code class="docutils literal notranslate"><span class="pre">Ebloky.getPaymentRecipe()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#ebloky.Ebloky.getRemainingRequests"><code class="docutils literal notranslate"><span class="pre">Ebloky.getRemainingRequests()</span></code></a></li>
@@ -287,13 +289,27 @@ are intentionally small to make testing and mocking straightforward.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="ebloky.Ebloky.documentsAvailableFor">
-<span class="sig-name descname"><span class="pre">documentsAvailableFor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">year</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">month</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#ebloky.Ebloky.documentsAvailableFor" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">documentsAvailableFor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">year</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">month</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pattern</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Pattern</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#ebloky.Ebloky.documentsAvailableFor" title="Link to this definition"></a></dt>
 <dd><p>Return True if documents exist for the given year/month.</p>
-<dl class="simple">
+<p>When <em>pattern</em> is omitted the method simply checks the month list
+returned by <code class="docutils literal notranslate"><span class="pre">AjaxGetAvizierLuni</span></code> (existing behaviour).  If a compiled
+regular expression is provided, the method will fetch the documents for
+the specified month and return True only if at least one document title
+matches the pattern.  This enables callers to quickly verify the
+presence of particular kinds of files without downloading them.</p>
+<dl>
 <dt>Args:</dt><dd><p>year (int): Year.
-month (int): Month.</p>
+month (int): Month.
+pattern (Pattern | None): Optional compiled <code class="docutils literal notranslate"><span class="pre">re</span></code> pattern to test</p>
+<blockquote>
+<div><p>document <code class="docutils literal notranslate"><span class="pre">titlu</span></code> fields. If provided the month is considered
+available only when a matching document exists.</p>
+</div></blockquote>
 </dd>
-<dt>Returns:</dt><dd><p>bool: True if documents are available.</p>
+<dt>Returns:</dt><dd><dl class="simple">
+<dt>bool: True if documents are available (and if <em>pattern</em> given,</dt><dd><p>at least one document matches it).</p>
+</dd>
+</dl>
 </dd>
 </dl>
 </dd></dl>
@@ -348,8 +364,12 @@ out_dir (Path): Directory where downloaded documents will be saved.</p>
 <div><p>Created automatically if it doesn’t exist.</p>
 </div></blockquote>
 </dd>
-<dt>Returns:</dt><dd><p>bool    : True at least one document was downloaded
-int     : Number of downloaded documents</p>
+<dt>Returns:</dt><dd><dl class="simple">
+<dt>tuple[bool, int, list]:</dt><dd><p>bool: True if at least one document was downloaded.
+int: Number of downloaded documents.
+list: List of file paths written to <cite>out_dir</cite>.</p>
+</dd>
+</dl>
 </dd>
 <dt>Raises:</dt><dd><p>OSError: If the output directory cannot be created.</p>
 </dd>
@@ -369,6 +389,53 @@ int     : Number of downloaded documents</p>
 <span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Documents downloaded successfully&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebloky.Ebloky.getDocumentIdsInRange">
+<span class="sig-name descname"><span class="pre">getDocumentIdsInRange</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">date</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">date</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pattern</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Pattern</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#ebloky.Ebloky.getDocumentIdsInRange" title="Link to this definition"></a></dt>
+<dd><p>Return document IDs within a date range, optionally matching a regex.</p>
+<p>This helper mirrors <code class="docutils literal notranslate"><span class="pre">getDocsInRange</span></code> but does <strong>not</strong> download files.
+It scans all available documents whose month falls between <em>start</em> and
+<em>end</em> (inclusive) and returns a list of their numeric IDs.
+The latter behavior is convenient when you only expect a specific document
+and want to avoid unpacking a singleton list.</p>
+<dl>
+<dt>Args:</dt><dd><p>start (date): Start date (inclusive).
+end (date): End date (inclusive).
+pattern (Pattern | None): Optional compiled regex.  Only documents with</p>
+<blockquote>
+<div><p>titles matching the pattern will be considered.</p>
+</div></blockquote>
+</dd>
+<dt>Returns:</dt><dd><dl class="simple">
+<dt>list[int]: If <em>pattern</em> is None or multiple documents match the</dt><dd><p>criteria, a list of IDs is returned.  If <em>pattern</em> is provided
+and exactly one document matches, that document’s ID is returned
+directly.  An empty list is returned when no documents satisfy
+the criteria.</p>
+</dd>
+</dl>
+</dd>
+<dt>Example:</dt><dd><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">eb</span> <span class="o">=</span> <span class="n">Ebloky</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">eb</span><span class="o">.</span><span class="n">loadsession</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;./session.json&quot;</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ids</span> <span class="o">=</span> <span class="n">eb</span><span class="o">.</span><span class="n">getDocumentIdsInRange</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">start</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+<span class="gp">... </span>    <span class="n">end</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">31</span><span class="p">),</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span>
+<span class="go">[39197069, 39197070]</span>
+</pre></div>
+</div>
+<p># filter by title content
+&gt;&gt;&gt; ids = eb.getDocumentIdsInRange(
+…     start=date(2025, 10, 1),
+…     end=date(2025, 10, 31),
+…     pattern=re.compile(r”invoice”),
+… )</p>
 </dd>
 </dl>
 </dd></dl>
@@ -493,14 +560,11 @@ fetching apartment names.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright .
-      <span class="lastupdated">Last updated on Feb 17, 2026, 16:52:44.
+    <p>&#169; Copyright © 2026 noobun.
+      <span class="lastupdated">Last updated on Feb 26, 2026, 18:52:40.
       </span></p>
   </div>
 
-  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
-    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
-    provided by <a href="https://readthedocs.org">Read the Docs</a>.
    
 
 </footer>

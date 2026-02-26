@@ -87,7 +87,7 @@ Session Management
 Discussions API
 --------------------------------------------------
 
-- ``getDiscutions(cap)`` — Aggregates discussion subjects and their replies.
+- ``getDiscutions(cap)`` - Aggregates discussion subjects and their replies.
 
 Note: lower-level subject/reply helpers are implemented as internal methods
 and are not part of the supported public API surface; prefer ``getDiscutions``.
@@ -96,8 +96,9 @@ and are not part of the supported public API surface; prefer ``getDiscutions``.
 Documents API
 --------------------------------------------------
 
-- ``documentsAvailableFor(year, month)`` — Boolean check for availability.
-- ``getDocsInRange(pattern, start, end, out_dir)`` — Download documents matching a
+- ``documentsAvailableFor(year, month, pattern=None)`` - Boolean check for availability.  If *pattern* is supplied (a compiled regex) the month is only considered available if at least one document title matches it.
+- ``getDocumentIdsInRange(start, end, pattern=None)`` - Return document IDs in a date range; optionally filter titles with a regex.
+- ``getDocsInRange(pattern, start, end, out_dir)`` - Download documents matching a
     compiled regex pattern within a date range. This is the recommended public
     helper for batch downloads; low-level single-file download helpers are
     intentionally private.
@@ -106,29 +107,37 @@ Documents API
 Meters & Indexes
 --------------------------------------------------
 
-- ``getIndexTimeframe()`` — Returns allowed submission windows.
-- ``getIndexForDate(year, month)`` — Fetches indices for a month.
-- ``canSendIndex(qdate=None)`` — Returns True if index submissions allowed for ``qdate``.
+- ``getIndexTimeframe()`` - Returns allowed submission windows.
+- ``getIndexForDate(year, month)`` - Fetches indices for a month.
+- ``canSendIndex(qdate=None)`` - Returns True if index submissions allowed for ``qdate``.
 
 
 Payments & Liabilities
 --------------------------------------------------
 
-- ``getAllPaymentsRecipes()`` — Raw list/dict of payment receipts.
-- ``getPaymentRecipe(year, month)`` — Receipts filtered by month.
-- ``getAllLiabilities()`` — Raw liabilities endpoint response.
-- ``getLiabilities(year, month)`` — Liabilities for the specified month.
+- ``getAllPaymentsRecipes()`` - Raw list/dict of payment receipts.
+- ``getPaymentRecipe(year, month)`` - Receipts filtered by month.
+- ``getAllLiabilities()`` - Raw liabilities endpoint response.
+- ``getLiabilities(year, month)`` - Liabilities for the specified month.
 
 Examples & Recipes
 --------------------------------------------------
 
 **Download all documents for a month (recommended approach):**
 
+.. note::
+
+    You can also call ``getDocumentIdsInRange`` to retrieve document identifiers
+    without performing any network downloads.  This is handy when you merely
+    need to inspect available files or build another workflow on top of the IDs.
+
 .. code-block:: python
 
     from pathlib import Path
 
-    if e.documentsAvailableFor(2025, 10):
+    # you can also pass a compiled regex to `documentsAvailableFor` to quickly
+    # check for particular titles before attempting a download
+    if e.documentsAvailableFor(2025, 10, pattern=re.compile(r".*")):
         # Prefer using `getDocsInRange` with a loose pattern to download files
         from datetime import date
         import re
