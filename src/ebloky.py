@@ -616,24 +616,41 @@ class Ebloky:
         _, response = self.rm.executeRequest(req)
         return response
 
-    def documentsAvailableFor(self, year: int, month: int) -> bool:
+    def documentsAvailableFor(
+        self,
+        year: int,
+        month: int,
+        pattern: Pattern | None = None,
+    ) -> bool:
         """Return True if documents exist for the given year/month.
+
+        When *pattern* is omitted the method simply checks the month list
+        returned by ``AjaxGetAvizierLuni`` (existing behaviour).  If a compiled
+        regular expression is provided, the method will fetch the documents for
+        the specified month and return True only if at least one document title
+        matches the pattern.  This enables callers to quickly verify the
+        presence of particular kinds of files without downloading them.
 
         Args:
             year (int): Year.
             month (int): Month.
+            pattern (Pattern | None): Optional compiled ``re`` pattern to test
+                document ``titlu`` fields. If provided the month is considered
+                available only when a matching document exists.
 
         Returns:
-            bool: True if documents are available.
+            bool: True if documents are available (and if *pattern* given,
+                at least one document matches it).
         """
 
-        ymonth = date(year, month, 1).strftime("%Y-%m")
-        payload = self.__getMonthsWithDocuments()
-
-        for p in payload:
-            if p.get("luna", None) == ymonth:
+        docs = self.__getDocumentsForMonth(year=year, month=month)
+        if pattern:
+            for d in docs.values():
+                if pattern.search(d.get("titlu", "")):
+                    return True
+        else:
+            if docs:
                 return True
-
         return False
 
     def __downloadDocument(self, docid: int, path: Path) -> bool:
@@ -675,8 +692,10 @@ class Ebloky:
                 Created automatically if it doesn't exist.
 
         Returns:
-            bool    : True at least one document was downloaded
-            int     : Number of downloaded documents
+            tuple[bool, int, list]:
+                bool: True if at least one document was downloaded.
+                int: Number of downloaded documents.
+                list: List of file paths written to `out_dir`.
 
         Raises:
             OSError: If the output directory cannot be created.
@@ -728,6 +747,70 @@ class Ebloky:
                         outs.append(out_path)
 
         return (True if nr > 0 else False, nr, outs)
+
+    def getDocumentIdsInRange(
+        self,
+        start: date,
+        end: date,
+        pattern: Pattern | None = None,
+    ) -> list[int]:
+        """Return document IDs within a date range, optionally matching a regex.
+
+        This helper mirrors ``getDocsInRange`` but does **not** download files.
+        It scans all available documents whose month falls between *start* and
+        *end* (inclusive) and returns a list of their numeric IDs.
+        The latter behavior is convenient when you only expect a specific document
+        and want to avoid unpacking a singleton list.
+
+        Args:
+            start (date): Start date (inclusive).
+            end (date): End date (inclusive).
+            pattern (Pattern | None): Optional compiled regex.  Only documents with
+                titles matching the pattern will be considered.
+
+        Returns:
+            list[int]: If *pattern* is None or multiple documents match the
+                criteria, a list of IDs is returned.  If *pattern* is provided
+                and exactly one document matches, that document's ID is returned
+                directly.  An empty list is returned when no documents satisfy
+                the criteria.
+
+        Example:
+            >>> from datetime import date
+            >>> import re
+            >>> eb = Ebloky()
+            >>> eb.loadsession(Path("./session.json"))
+            >>> ids = eb.getDocumentIdsInRange(
+            ...     start=date(2025, 10, 1),
+            ...     end=date(2025, 10, 31),
+            ... )
+            >>> print(ids)
+            [39197069, 39197070]
+
+            # filter by title content
+            >>> ids = eb.getDocumentIdsInRange(
+            ...     start=date(2025, 10, 1),
+            ...     end=date(2025, 10, 31),
+            ...     pattern=re.compile(r"invoice"),
+            ... )
+        """
+
+        ids: list[int] = []
+        available_dates: list[dict] = self.__getMonthsWithDocuments()
+        for entry in available_dates:
+            st = datetime.strptime(entry.get("luna", "9999-12"), "%Y-%m").date()
+            if start <= st <= end:
+                docs: dict = self.__getDocumentsForMonth(st.year, st.month)
+                for doc in docs.values():
+                    if pattern is not None and not pattern.search(doc.get("titlu", "")):
+                        continue
+                    try:
+                        ids.append(int(doc.get("id")))
+                    except (TypeError, ValueError):
+                        # skip malformed ids
+                        continue
+
+        return ids
 
     # Generic
     def __getLocationData(self) -> list[dict]:

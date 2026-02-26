@@ -46,6 +46,16 @@ def test_documents_available_for():
     assert dump is False
 
 
+def test_documents_available_for_pattern():
+    """Pattern argument should limit availability to matching titles."""
+    eb = Ebloky()
+    eb.loadsession(path=Path(os.path.join(os.path.dirname(__file__), "..", "..", ".cookie.json")))
+    # pattern supplied should still return True for 2025/10
+    assert eb.documentsAvailableFor(year=2025, month=10, pattern=re.compile(r".*")) is True
+    # a restrictive pattern that matches nothing returns False
+    assert eb.documentsAvailableFor(year=2025, month=10, pattern=re.compile(r"^nope$")) is False
+
+
 def test_download_document():
     eb = Ebloky()
     eb.loadsession(path=Path(os.path.join(os.path.dirname(__file__), "..", "..", ".cookie.json")))
@@ -93,6 +103,29 @@ def test_getDocxInRange_specific_pattern():
 
     assert isinstance(result, bool)
     assert result is True
+
+
+def test_getDocumentIds_in_range(monkeypatch):
+    """Validate that document IDs are returned correctly and respect patterns."""
+    eb = Ebloky()
+    eb.loadsession(path=Path(os.path.join(os.path.dirname(__file__), "..", "..", ".cookie.json")))
+
+    # full range should return a non-empty list
+    ids = eb.getDocumentIdsInRange(
+        start=date(2025, 10, 1),
+        end=date(2025, 10, 31),
+    )
+    assert isinstance(ids, list)
+    assert all(isinstance(i, int) for i in ids)
+    assert len(ids) > 0
+
+    # restrict with a pattern that matches nothing
+    empty = eb.getDocumentIdsInRange(
+        start=date(2025, 10, 1),
+        end=date(2025, 10, 31),
+        pattern=re.compile(r"^nope$"),
+    )
+    assert empty == []
 
 
 def test_getDocxInRange_single_month():

@@ -1,18 +1,19 @@
 # ebloky
 
-[![en](https://img.shields.io/badge/lang-en-blue.svg)](README.md)
+[![](https://img.shields.io/pypi/v/ebloky?pypiBaseUrl=https%3A%2F%2Ftest.pypi.org&style=flat-square&logo=python&label=PyPi%20(Test)%20Version&link=https%3A%2F%2Ftest.pypi.org%2Fproject%2Febloky%2F
+)](https://test.pypi.org/project/ebloky/)
 
 Modul python pentru interacțiunea cu platforma e-bloc (e-bloc.ro).
 
 ## **Cuprins**
 
-- **Prezentare generală**: scurtă descriere și scop
-- **Pornire rapidă**: exemplu minim de utilizare pentru `Ebloky`
-- **Arhitectură**: componente principale și responsabilități
-- **Detalii de implementare**: elemente interne importante și decizii de proiectare
-- **Utilizare**: exemplu de cod și apeluri uzuale
-- **Bune practici**: recomandări pentru utilizare sigură
-- **Licență**: licența MIT și răspundere
+- [Prezentare generală](#prezentare-generală): scurtă descriere și scop
+- [Pornire rapidă](#pornire-rapidă): exemplu minim de utilizare pentru `Ebloky`
+- [Arhitectură](#arhitectură): componente principale și responsabilități
+- [Detalii de implementare](#detalii-de-implementare): elemente interne importante și decizii de proiectare
+- [Utilizare & Exemple](#utilizare--exemple): exemplu de cod și apeluri uzuale
+- [Bune practici](#bune-practici): recomandări pentru utilizare sigură
+- [Licență](#licență): licența MIT și răspundere
 
 ## **Prezentare generală**
 
@@ -61,6 +62,10 @@ e.getDocsInRange(
     end=date(2025, 10, 31),
     out_dir=Path("./facturi")
 )
+
+# sau doar listeaza ID-urile documentelor din interval (fara download)
+ids = e.getDocumentIdsInRange(start=date(2025, 10, 1), end=date(2025, 10, 31))
+print(ids)
 ```
 
 ## **Bune practici**
@@ -86,8 +91,14 @@ e.getDocsInRange(
 ## **Licență**
 - Acest proiect este licențiat sub MIT License. Vezi fișierul `LICENSE` pentru detalii.
 
-## **Mulțumiri speciale**
-- https://github.com/Ovi/DummyJSON Pentru date de test JSON
-
-## **Declarație / Fără răspundere**
+## **Declarație răspundere**
 - Acest software este furnizat "așa cum este", fără garanții de niciun fel. Autorii și contribuabilii nu sunt responsabili pentru daunele ce pot rezulta din utilizare.
+
+## Notă de utilizare corectă și educațională
+- Documentația API-ului e-bloc.ro și exemplele din acest repository au fost
+  întocmite exclusiv în **scopuri educaționale** și pentru a demonstra cum se poate
+  interacționa cu platforma e-bloc. Nu s-a încercat ocolirea protecțiilor,
+  vătămarea serviciului sau încălcarea drepturilor. Toate informațiile sunt
+  obținute din interfața publică și sunt prezentate în spiritul **utilizării corecte (fair use)**. Autorul declină orice intenție sau răspundere pentru utilizarea
+  abuzivă și urmărește să fie exonerat de orice pretenții legale sau etice legate
+  de aceste materiale.

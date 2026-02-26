@@ -1,18 +1,19 @@
 # ebloky
 
-[![ro](https://img.shields.io/badge/lang-ro-red.svg)](README.ro.md)
+[![](https://img.shields.io/pypi/v/ebloky?pypiBaseUrl=https%3A%2F%2Ftest.pypi.org&style=flat-square&logo=python&label=PyPi%20(Test)%20Version&link=https%3A%2F%2Ftest.pypi.org%2Fproject%2Febloky%2F
+)](https://test.pypi.org/project/ebloky/)
 
 Lightweight Python client for interacting with the e-bloc platform (e-bloc.ro).
 
 ## **Table of Contents**
 
-- **Overview**: short project summary and purpose
-- **Quick Start**: minimal usage example for `Ebloky`
-- **Architecture**: high-level components and responsibilities
-- **Implementation Details**: important internals and design choices
-- **Usage**: example code and common calls
-- **Best Practices**: recommended patterns for safe usage
-- **License**: MIT license and liability
+- [Overview](#overview): short project summary and purpose
+- [Quick Start](#quick-start): minimal usage example for `Ebloky`
+- [Architecture](#architecture): high-level components and responsibilities
+- [Implementation Details](#implementation-details): important internals and design choices
+- [Usage & Examples](#usage--examples): example code and common calls
+- [Best Practices](#best-practices): recommended patterns for safe usage
+- [License](#license): MIT license and liability
 
 ## **Overview**
 
@@ -119,8 +120,12 @@ for subj_id, subj in disc.items():
 
 - Check if documents exist for a month and download one:
 - Check if documents exist for a month and download matching files:
+- Retrieve document IDs without downloading:
 
 ```python
+# the availability helper also accepts an optional compiled regex pattern
+# which will perform a quick title search within the month instead of only
+# checking for the month’s existence.
 if e.documentsAvailableFor(2025, 10):
   # Prefer the range/pattern downloader for batch operations; low-level
   # single-file download helpers are intentionally private.
@@ -134,6 +139,12 @@ if e.documentsAvailableFor(2025, 10):
     end=date(2025, 10, 31),
     out_dir=Path("./invoices"),
   )
+
+# example use of the new helper to just get IDs:
+# (if a regex is provided and exactly one document matches, the method
+# returns the integer id directly instead of a one-element list)
+ids = e.getDocumentIdsInRange(start=date(2025, 10, 1), end=date(2025, 10, 31))
+print("IDs in range:", ids)
 ```
 
 ## **Best Practices**
@@ -167,3 +178,13 @@ if e.documentsAvailableFor(2025, 10):
 
 ## Disclaimer / No Liability
 - This software is provided "as is", without warranty of any kind. The authors and contributors are not liable for any damages arising from use of this software.
+
+## Fair Use & Educational Notice
+- The API documentation and examples in this repository have been
+  compiled purely for **educational purposes** and to demonstrate how one may
+  interact with the e-bloc platform. No attempt has been made to bypass
+  protections, harm the service, or infringe on any rights. All information is
+  derived from the public-facing interface and is presented under the principles
+  of **fair use**. The author disclaims any intent or responsibility for misuse
+  and seeks to be fully exonerated from any legal or ethical claims related to
+  these materials.

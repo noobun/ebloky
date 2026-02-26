@@ -3,9 +3,9 @@ import sys
 sys.path.insert(0, os.path.abspath('../../src'))  # Points Sphinx to your code
 
 # The short X.Y version
-version = 'v0.2'
+version = 'v0.3'
 # The full version, including alpha/beta/rc tags
-release = 'v0.2.0'
+release = 'v0.3.0'
 
 # conf.py
 language = 'en'  # The default language of your source files
@@ -14,6 +14,9 @@ gettext_compact = False     # Optional: creates a file per page instead of one g
 
 project = 'ebloky'
 author = 'noobun'
+# include a copyright notice in the rendered footer
+copyright = '© 2026 noobun'
+
 extensions = [
     'sphinx.ext.autodoc',
     'myst_parser',
@@ -31,4 +34,6 @@ source_suffix = {
 html_theme = 'sphinx_rtd_theme'
 html_theme_options = {}
 
+# show last updated timestamp and hide default Sphinx branding
 html_last_updated_fmt = '%b %d, %Y, %H:%M:%S'
+html_show_sphinx = False
